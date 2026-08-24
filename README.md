@@ -1,17 +1,35 @@
-# Lab do Iuri
+# FitGuard
 
-Ambiente didático para conceitos de **Segurança da Informação** e **redes**: dashboard com mini-aplicações interativas (criptografia, hashes, DDoS, modelo TCP/IP e mais).
+Aplicativo de **treinos seguros e prevenção de lesões**, desenvolvido para auxiliar jovens e praticantes de musculação a treinarem com mais segurança.
+
+O FitGuard reúne treinos, acompanhamento de volume, hidratação, alongamentos e objetivos em uma interface simples e moderna.
+
+---
+
+## Funcionalidades
+
+* **Dashboard inicial** com resumo do treino e progresso.
+* **Treino do dia** com exercícios e duração estimada.
+* **Registro de treinos** e acompanhamento do histórico.
+* **Controle de hidratação** com meta diária e progresso.
+* **Acompanhamento de volume** dos treinos.
+* **Alongamentos** para auxiliar na preparação e recuperação.
+* **Objetivos** para acompanhar a evolução.
+* **Configurações** para personalização do aplicativo.
+* Interface responsiva para diferentes tamanhos de tela.
+* Tema escuro com destaque em laranja.
 
 ---
 
 ## Stack
 
-| Tecnologia | Uso |
-|------------|-----|
-| **Next.js 16** (App Router) | Framework React com API Routes |
-| **Tailwind CSS 4** | Estilização (tema dark, estética terminal/cybersecurity) |
-| **Lucide React** | Ícones |
-| **TypeScript** | Tipagem |
+| Tecnologia       | Uso                              |
+| ---------------- | -------------------------------- |
+| **Next.js**      | Framework principal da aplicação |
+| **React**        | Construção da interface          |
+| **TypeScript**   | Tipagem e organização do código  |
+| **Tailwind CSS** | Estilização e responsividade     |
+| **Lucide React** | Ícones da interface              |
 
 ---
 
@@ -21,7 +39,7 @@ Ambiente didático para conceitos de **Segurança da Informação** e **redes**:
 # Instalar dependências
 npm install
 
-# Desenvolvimento (http://localhost:3000)
+# Iniciar o ambiente de desenvolvimento
 npm run dev
 
 # Build de produção
@@ -31,76 +49,153 @@ npm run build
 npm run start
 ```
 
-A raiz `/` redireciona para `/hashes`. Navegue pelo menu lateral para acessar cada módulo.
+Depois, acesse:
+
+```text
+http://localhost:3000
+```
 
 ---
 
-## Módulos
+## Principais áreas
 
-| Rota | Módulo | Descrição |
-|------|--------|-----------|
-| `/hashes` | Laboratório de Hashes | MD5, SHA-1 e SHA-256 em tempo real; demonstração do efeito avalanche |
-| `/criptografia-simetrica` | Criptografia Simétrica | AES-256-GCM: cifrar/decifrar com chave secreta; erro ao trocar a chave na descriptografia |
-| `/criptografia-assimetrica` | Criptografia Assimétrica | RSA 2048: gerar par de chaves, cifrar com chave pública e decifrar com chave privada |
-| `/ddos` | Simulação de DDoS | Flood de requisições; toggle de rate limiting (WAF); medidor de saúde e contadores 200/429 |
-| `/redes` | Básico de Redes | Modelo TCP/IP (camadas clicáveis), analisador de MAC, IPv4 vs IPv6, TCP vs UDP, IP Spoofing |
+| Área          | Descrição                                                               |
+| ------------- | ----------------------------------------------------------------------- |
+| **Início**    | Dashboard com treino do dia, estatísticas, hidratação e últimos treinos |
+| **Treino**    | Acesso aos treinos e exercícios disponíveis                             |
+| **Alongar**   | Exercícios de alongamento e preparação                                  |
+| **Objetivos** | Acompanhamento das metas e evolução                                     |
+| **Ajustes**   | Configurações e preferências do aplicativo                              |
+
+---
+
+## Dashboard
+
+A tela inicial apresenta as principais informações do usuário em um único lugar:
+
+* Treino recomendado do dia.
+* Duração e quantidade de exercícios.
+* Quantidade de treinos realizados.
+* Tempo total de treino.
+* Volume total movimentado.
+* Progresso da hidratação.
+* Histórico dos últimos treinos.
+
+### Exemplo
+
+O dashboard apresenta uma meta de hidratação, como:
+
+```text
+2500 ml de 3000 ml
+```
+
+com uma barra de progresso para facilitar o acompanhamento durante o dia.
+
+---
+
+## Objetivo do projeto
+
+O FitGuard foi desenvolvido com foco na **prevenção de lesões durante a prática de musculação**, especialmente entre jovens.
+
+A proposta é incentivar hábitos mais seguros durante os treinos, considerando fatores como:
+
+* Execução correta dos exercícios.
+* Controle de carga.
+* Aquecimento.
+* Alongamento.
+* Descanso adequado.
+* Hidratação.
+* Acompanhamento da evolução.
+* Orientação para uma prática mais segura.
+
+O aplicativo busca transformar essas informações em ferramentas práticas para o usuário acompanhar sua rotina de exercícios.
 
 ---
 
 ## Estrutura do projeto
 
-```
-sandboxsec/
+```text
+FitGuard/
 ├── app/
 │   ├── layout.tsx
-│   ├── page.tsx                 # Redireciona para /hashes
-│   ├── globals.css
-│   ├── api/
-│   │   ├── hash/                # POST → MD5, SHA-1, SHA-256
-│   │   ├── crypto/symmetric/    # encrypt, decrypt (AES)
-│   │   ├── crypto/asymmetric/   # keys, encrypt, decrypt (RSA)
-│   │   └── ddos/target/         # GET (alvo do flood + rate limit)
-│   ├── hashes/
-│   ├── criptografia-simetrica/
-│   ├── criptografia-assimetrica/
-│   ├── ddos/
-│   └── redes/
+│   ├── page.tsx
+│   └── globals.css
 ├── components/
-│   ├── ui/                      # Button, Card, Input, Textarea
-│   ├── layout/                  # Sidebar, DashboardLayout
-│   └── tools/                   # TheoryCard, HashLab, SymmetricCrypto, etc.
+│   ├── ui/
+│   ├── layout/
+│   └── ...
 ├── lib/
-│   └── utils.ts
+├── public/
 ├── package.json
-├── next.config.ts
 ├── tsconfig.json
+├── next.config.ts
 └── README.md
 ```
 
+> A estrutura pode variar conforme a organização atual do projeto.
+
 ---
 
-## Deploy (Railway)
+## Interface
 
-1. Crie um projeto no [Railway](https://railway.app) e conecte este repositório (GitHub/GitLab).
-2. O Railway detecta Next.js e usa por padrão:
-   - **Build:** `npm run build` (ou `npx next build`)
-   - **Start:** `npm run start` (ou `npx next start`)
-3. Não é necessário `railway.json` nem configuração extra; os scripts já estão no `package.json`.
-4. Defina a variável de ambiente `NODE_ENV=production` se quiser (geralmente já é definida).
-5. Após o deploy, a URL gerada serve a aplicação (incluindo as API routes).
+O aplicativo utiliza uma identidade visual baseada em:
 
-**Dica:** Se usar um domínio próprio, configure no painel do Railway em *Settings → Domains*.
+* Fundo escuro.
+* Elementos em tons de azul.
+* Laranja como cor de destaque.
+* Cards com bordas arredondadas.
+* Ícones minimalistas.
+* Navegação inferior.
+* Design responsivo.
+
+A interface foi pensada para deixar as informações importantes do treino acessíveis rapidamente.
 
 ---
 
 ## Desenvolvimento
 
-- **Lint:** `npm run lint`
-- Criptografia e hashes usam a API nativa `crypto` do Node.js nas rotas em `app/api/`.
-- Código comentado para fins didáticos.
+Para executar o projeto localmente:
+
+```bash
+git clone <URL_DO_REPOSITORIO>
+
+cd FitGuard
+
+npm install
+
+npm run dev
+```
+
+O projeto estará disponível em:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Build
+
+Para gerar uma versão de produção:
+
+```bash
+npm run build
+```
+
+Depois:
+
+```bash
+npm run start
+```
+
+---
+
+## Projeto acadêmico
+
+O FitGuard faz parte de um projeto voltado à **prevenção de lesões em treinos de musculação de jovens**, abordando a importância de práticas seguras durante a atividade física.
 
 ---
 
 ## Licença
 
-Uso didático. Código aberto para estudo.
+Projeto desenvolvido para fins **educacionais e acadêmicos**.
